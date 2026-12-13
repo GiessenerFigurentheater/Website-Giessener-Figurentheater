@@ -616,7 +616,7 @@ def gastspiel_seite(s):
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Puppentheater in {e(o["stadt"])}</span>
+      <span class="eyebrow">Kinder- & Puppentheater in {e(o["stadt"])}</span>
       <h1>{e(s["titel"])} <span class="hl">in {e(o["stadt"])}</span></h1>
       {badge_html}
       <p class="lead">{e(s["beschreibung"])}</p>
@@ -679,8 +679,9 @@ def gastspiel_seite(s):
     <a class="more" href="{root}termine.html">Alle Termine →</a>
   </div>
 </section>"""
-    titel = f'{s["titel"]} in {o["stadt"]} – {zeitraum} | Puppentheater'
-    desc = (f'{s["titel"]} – Puppentheater für Kinder in {o["stadt"]}, {o["name"]}. '
+    # Spielort-Name in den Titel: viele suchen nach dem Ort („Theaterzelt Bockenheimer Warte Tickets“)
+    titel = f'{s["titel"]} – Kindertheater in {o["stadt"]}, {o["name"]} | Tickets & Termine'
+    desc = (f'Kindertheater in {o["stadt"]}: {s["titel"]} als Puppentheater für Kinder, Spielort: {o["name"]}. '
             f'{zeitraum}, {len(shows)} Vorstellungen. Eintritt ab {ab_preis} €, Tickets {"im Vorverkauf und " if any(vorverkauf(s)) else ""}an der Kasse.')
     return titel, desc, body, bild_absolut(b)
 
@@ -888,10 +889,10 @@ def content(name, root):
 
 # ---------- Seiten schreiben ----------
 SEITEN = [
-    ("index.html", "start.html", "Gießener Figurentheater – Puppentheater für Kinder in Gießen & Hessen",
-     "Puppentheater aus Wettenberg bei Gießen: Bilderbuch-Hits wie Grüffelo, NEINhorn und Furzipups – im Theaterzelt, in Kitas, Schulen und auf Events in ganz Hessen.", []),
-    ("termine.html", "termine.html", "Puppentheater Termine & Tickets – Gießener Figurentheater",
-     "Alle öffentlichen Puppentheater-Vorstellungen für Kinder in Gießen und Umgebung: Termine, Spielorte und Eintrittspreise – auch zum Eintragen in den Kalender.", serien),
+    ("index.html", "start.html", "Gießener Figurentheater – Puppentheater & Kindertheater in Gießen und Hessen",
+     "Puppentheater und Kindertheater aus Wettenberg bei Gießen: Bilderbuch-Hits wie Grüffelo, NEINhorn und Furzipups – im Theaterzelt, in Kitas, Schulen und auf Events in ganz Hessen.", []),
+    ("termine.html", "termine.html", "Kindertheater & Puppentheater: Termine und Tickets – Gießener Figurentheater",
+     "Alle öffentlichen Vorstellungen unseres Kinder- und Puppentheaters in Gießen, Frankfurt und ganz Hessen: Termine, Spielorte und Eintrittspreise – auch zum Eintragen in den Kalender.", serien),
     ("veranstalter.html", "veranstalter.html", "Puppentheater buchen für Kita, Schule & Events in Hessen | Gießener Figurentheater",
      "Mobiles Puppentheater für Kitas, Schulen, Stadtfeste und Einkaufszentren buchen – in Hessen und bundesweit: Stücke ab 2 Jahren, eigene Bühne und Technik.", []),
     ("stuecke/index.html", "repertoire.html", "Puppentheater-Stücke für Kinder ab 2 – Repertoire | Gießener Figurentheater",
@@ -926,12 +927,13 @@ for st in stuecke:
     body, eigene = stueck_seite(st)
     path = f'stuecke/{st["slug"]}.html'
     vorlage = st["vorlage"].strip()
-    # „nach dem Bilderbuch …“ schließt direkt an, ein eigener Satz („Für alle Fans …“) wird abgetrennt
-    trenner = " " if vorlage[:1].islower() else ". "
-    desc = re.sub(r"\[[^\]]*\]", "", f'{st["titel"]} – Puppentheater{trenner if vorlage else ""}{vorlage}. {kurz_text(st)}').strip()
+    # „nach dem Bilderbuch …“ schließt direkt an; ein eigener Satz („Traditionelles Handpuppenspiel“) bleibt weg
+    alter = f' {st["alter"].strip()}' if st["alter"].strip().startswith("ab ") else ""
+    nach = f', {vorlage}' if vorlage[:1].islower() else ""
+    desc = re.sub(r"\[[^\]]*\]", "", f'{st["titel"]}: Puppentheater für Kinder{alter} live erleben{nach}. {st["kurz"]}').strip()
     desc = re.sub(r"\s+\.", ".", desc)
     titelbild = bild_absolut(st["bilder"][0]) if st["bilder"] else None
-    schreibe(path, layout(path, f'{st["titel"]} – Puppentheater | {theater}', desc, body, jsonld(*events_jsonld(eigene)), titelbild))
+    schreibe(path, layout(path, f'{st["titel"]} – Puppentheater für Kinder | {theater}', desc, body, jsonld(*events_jsonld(eigene)), titelbild))
 
 for s in serien:
     titel, desc, body, bild = gastspiel_seite(s)
