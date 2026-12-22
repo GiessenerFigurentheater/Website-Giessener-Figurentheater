@@ -71,14 +71,77 @@ const wischen = (el, zurueck, vor) => {
   }, { passive: true });
 };
 
-// Bildershow: automatischer Wechsel, Punkte zum Springen, Pause-Knopf, Wischen
+// Umblättern wie im Buch: Die Bilder liegen als Seiten übereinander, die untere rechte Ecke wird nach links gezogen.
+// Der Knick ist die Mittelsenkrechte zwischen Ecke und gezogener Ecke; was rechts davon liegt, wird daran gespiegelt
+// und erscheint als Rückseite des Papiers. Rückgabe: lege(pos) mit pos 0 = erste Seite, 0.5 = halb umgeblättert, 1 = zweite …
+const buchseiten = (slider, slides) => {
+  const RAND = 70; // Breite des Schattens vor der umgeschlagenen Kante
+  slider.classList.add("buch");
+  const neu = (klasse, z) => {
+    const el = document.createElement("div");
+    el.className = klasse;
+    el.style.zIndex = z;
+    el.hidden = true;
+    el.setAttribute("aria-hidden", "true");
+    slider.append(el);
+    return el;
+  };
+  slides.forEach((s, n) => { s.style.zIndex = -n; });
+  const seiten = slides.slice(0, -1).map((s, n) => {
+    const klappe = neu("klappe", 1), papier = document.createElement("div"), glanz = document.createElement("i");
+    const bild = s.querySelector("img").cloneNode();
+    bild.alt = "";
+    papier.append(bild, glanz);
+    klappe.append(papier);
+    return { s, klappe, papier, glanz, schatten: neu("blattschatten", -n - 1) };
+  });
+
+  // Rechteck an der Knicklinie abschneiden; seite = 1: umgeschlagener Teil, -1: liegender Teil
+  const schneide = (breite, hoehe, mx, my, nx, ny, seite) => {
+    const ecken = [[0, 0], [breite, 0], [breite, hoehe], [0, hoehe]], raus = [];
+    const abstand = p => ((p[0] - mx) * nx + (p[1] - my) * ny) * seite;
+    ecken.forEach((p, i) => {
+      const q = ecken[(i + 1) % 4], a = abstand(p), b = abstand(q);
+      if (a >= 0) raus.push(p);
+      if ((a > 0 && b < 0) || (a < 0 && b > 0)) raus.push([p[0] + (q[0] - p[0]) * a / (a - b), p[1] + (q[1] - p[1]) * a / (a - b)]);
+    });
+    return `polygon(${raus.map(p => `${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(",")})`;
+  };
+
+  return pos => {
+    const B = slider.clientWidth, H = slider.clientHeight, heben = Math.min(H * 0.3, B * 0.25);
+    seiten.forEach(({ s, klappe, papier, glanz, schatten }, n) => {
+      const roh = Math.min(Math.max(pos - n, 0), 1), t = roh * roh * (3 - 2 * roh);
+      const unterwegs = t > 0.0005 && t < 0.9995;
+      klappe.hidden = schatten.hidden = !unterwegs;
+      s.style.visibility = t >= 0.9995 ? "hidden" : "";
+      if (!unterwegs) { s.style.clipPath = ""; return; }
+      const cx = B - 2 * B * t, cy = H - heben * Math.sin(Math.PI * t);
+      const mx = (B + cx) / 2, my = (H + cy) / 2, weit = Math.hypot(B - cx, H - cy);
+      const nx = (B - cx) / weit, ny = (H - cy) / weit, k = 2 * (mx * nx + my * ny);
+      const streifen = breite => `translate(${mx}px,${my}px) rotate(${Math.atan2(ny, nx)}rad) translateY(-50%) scaleX(${breite / 100})`;
+      s.style.clipPath = schneide(B, H, mx, my, nx, ny, -1);
+      klappe.style.width = `${B + RAND}px`;
+      papier.style.width = `${B}px`;
+      klappe.style.clipPath = schneide(B + RAND, H, mx, my, nx, ny, 1);
+      klappe.style.transform = `matrix(${1 - 2 * nx * nx},${-2 * nx * ny},${-2 * nx * ny},${1 - 2 * ny * ny},${k * nx},${k * ny})`;
+      glanz.style.transform = streifen(weit / 2);
+      schatten.style.transform = streifen(Math.min(weit / 2, B * 0.22) + 10);
+    });
+  };
+};
+
+// Bildershow: Punkte zum Springen, Wischen. Hinter dem Vorhang blättert das Scrollen durch die Bilder (siehe unten);
+// nur bei „Bewegung reduzieren“ gibt es stattdessen den Pause-/Start-Knopf für den automatischen Wechsel.
+let blaettere = null, scrolleZuBild = null;
 const slider = document.querySelector(".slider");
 if (slider) {
   const slides = [...slider.querySelectorAll(".slide")];
   const dots = [...slider.querySelectorAll(".slider-dots button")];
   const pauseBtn = slider.querySelector(".slider-pause");
   const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let aktuell = 0, timer = null, pausiert = ruhig;
+  const perScroll = !ruhig && !!slider.closest(".vorhang-buehne");
+  let aktuell = 0, timer = null, pausiert = ruhig || perScroll;
 
   const zeige = i => {
     aktuell = (i + slides.length) % slides.length;
@@ -93,12 +156,26 @@ if (slider) {
     starte();
   };
 
-  dots.forEach((d, n) => d.addEventListener("click", () => { zeige(n); starte(); }));
-  pauseBtn.addEventListener("click", () => setzePause(!pausiert));
-  slider.addEventListener("mouseenter", () => clearInterval(timer));
-  slider.addEventListener("mouseleave", starte);
-  wischen(slider, () => { zeige(aktuell - 1); starte(); }, () => { zeige(aktuell + 1); starte(); });
-  setzePause(pausiert);
+  const gehe = n => {
+    if (perScroll) scrolleZuBild(Math.min(Math.max(n, 0), slides.length - 1));
+    else { zeige(n); starte(); }
+  };
+
+  dots.forEach((d, n) => d.addEventListener("click", () => gehe(n)));
+  wischen(slider, () => gehe(aktuell - 1), () => gehe(aktuell + 1));
+  if (perScroll) {
+    pauseBtn.hidden = true;
+    const lege = buchseiten(slider, slides);
+    blaettere = pos => {
+      lege(pos);
+      if (Math.round(pos) !== aktuell) zeige(Math.round(pos));
+    };
+  } else {
+    pauseBtn.addEventListener("click", () => setzePause(!pausiert));
+    slider.addEventListener("mouseenter", () => clearInterval(timer));
+    slider.addEventListener("mouseleave", starte);
+    setzePause(pausiert);
+  }
 }
 
 // Galerie: Foto groß anzeigen, mit Pfeiltasten oder Wischen blättern, Esc schließt
@@ -204,16 +281,48 @@ document.querySelectorAll(".karussell").forEach(k => {
 });
 
 // Startseite: Samtvorhang öffnet sich beim Scrollen. --auf läuft von 0 (zu) bis 1 (offen);
-// die Bildershow bleibt dabei stehen (sticky), bis der Vorhang ganz offen ist.
+// die Bildershow bleibt dabei stehen (sticky). Danach blättert das Weiterscrollen durch die Bilder,
+// erst nach dem letzten Bild läuft die Seite weiter. Strecken in Bildschirmhöhen (Höhe der Bühne: style.css).
 const buehne = document.querySelector(".vorhang-buehne");
 if (buehne && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const kopf = document.querySelector("header.top");
   const setzeKopf = () => document.documentElement.style.setProperty("--kopf", `${kopf ? kopf.offsetHeight : 0}px`);
+  const anzahl = buehne.querySelectorAll(".slide").length;
+  const VORHANG = 0.8, HALTEN = 0.25, BLAETTERN = 0.6;
+  buehne.style.setProperty("--bilder", anzahl);
+  // Scrollweg in Pixeln: gescrollt = seit Beginn der Bühne, vorhang = bis ganz offen, halten/blaettern = je Bild
+  const masse = () => {
+    const weg = buehne.offsetHeight - buehne.querySelector(".slider").offsetHeight;
+    const hoehe = weg / (VORHANG + HALTEN * anzahl + BLAETTERN * (anzahl - 1));
+    return { gescrollt: (kopf ? kopf.offsetHeight : 0) - buehne.getBoundingClientRect().top, vorhang: hoehe * VORHANG, halten: hoehe * HALTEN, blaettern: hoehe * BLAETTERN };
+  };
+  scrolleZuBild = n => {
+    const m = masse();
+    scrollBy({ top: m.vorhang + n * (m.halten + m.blaettern) + m.halten / 2 - m.gescrollt, behavior: "smooth" });
+  };
+  // Die Seite folgt dem Scrollen leicht verzögert – so blättert sie auch bei ruckigen Mausrädern weich
+  let pos = null, ziel = 0, zuletzt = 0, laeuft = false;
+  const folge = jetzt => {
+    pos += (ziel - pos) * (1 - Math.exp(-Math.min(jetzt - zuletzt, 60) / 110));
+    zuletzt = jetzt;
+    laeuft = Math.abs(ziel - pos) > 0.001;
+    if (!laeuft) pos = ziel;
+    blaettere(pos);
+    if (laeuft) requestAnimationFrame(folge);
+  };
   let geplant = false;
   const oeffne = () => {
     geplant = false;
-    const weg = buehne.offsetHeight - buehne.querySelector(".slider").offsetHeight;
-    const roh = Math.min(Math.max(((kopf ? kopf.offsetHeight : 0) - buehne.getBoundingClientRect().top) / (weg * 0.8), 0), 1);
+    const m = masse();
+    const roh = Math.min(Math.max(m.gescrollt / m.vorhang, 0), 1);
+    if (blaettere) {
+      ziel = 0;
+      for (let n = 0; n < anzahl - 1; n++) {
+        ziel += Math.min(Math.max((m.gescrollt - m.vorhang - m.halten - n * (m.halten + m.blaettern)) / m.blaettern, 0), 1);
+      }
+      if (pos === null) pos = ziel;
+      if (!laeuft) { laeuft = true; zuletzt = performance.now(); requestAnimationFrame(folge); }
+    }
     const auf = roh * roh * (3 - 2 * roh); // sanft beschleunigen und abbremsen
     buehne.style.setProperty("--auf", auf.toFixed(4));
   };

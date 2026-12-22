@@ -2,20 +2,20 @@
      Bilder: {{IMG_…}} wird beim Bauen durch die Bild-Adressen aus build.py ersetzt. -->
 
 <!-- VORHANG & BILDERSHOW: Ein blauer Samtvorhang mit Logo verdeckt anfangs die Bildershow und öffnet sich beim Scrollen
-     (Steuerung in site.js). Die Bildershow wechselt automatisch alle 6 Sekunden. Weitere Folie = weiteres <figure class="slide">. -->
+     (Steuerung in site.js). Danach werden die Bilder beim Weiterscrollen wie Buchseiten umgeblättert. Weitere Folie = weiteres <figure class="slide">. -->
 <div class="vorhang-buehne">
 <section class="slider" aria-roledescription="Bildershow" aria-label="Einblicke in unser Puppentheater">
   <figure class="slide is-active">
-    <img src="{{ROOT}}assets/bilder/buehnenbild-pettersson-findus.jpg" srcset="{{ROOT}}assets/bilder/klein/buehnenbild-pettersson-findus.jpg 1000w, {{ROOT}}assets/bilder/buehnenbild-pettersson-findus.jpg 2000w" sizes="100vw" alt="Handgemaltes Bühnenbild mit rotem Holzhaus, davor zwei Theaterfiguren">
-    <figcaption><span>Handgemalte, detailverliebte Bühnenbilder</span></figcaption>
-  </figure>
-  <figure class="slide">
-    <img src="{{ROOT}}assets/bilder/figuren-furzipups-drachen.jpg" srcset="{{ROOT}}assets/bilder/klein/figuren-furzipups-drachen.jpg 1000w, {{ROOT}}assets/bilder/figuren-furzipups-drachen.jpg 2000w" sizes="100vw" alt="Nahaufnahme der Drachenfigur Furzipups und eines zweiten Drachen" loading="lazy">
+    <img src="{{ROOT}}assets/bilder/figuren-furzipups-drachen.jpg" srcset="{{ROOT}}assets/bilder/klein/figuren-furzipups-drachen.jpg 1000w, {{ROOT}}assets/bilder/figuren-furzipups-drachen.jpg 2000w" sizes="100vw" alt="Nahaufnahme der Drachenfigur Furzipups und eines zweiten Drachen">
     <figcaption><span>Professionelle Theaterfiguren</span></figcaption>
   </figure>
   <figure class="slide">
     <img src="{{ROOT}}assets/bilder/puppenspiel-furzipups-weihnachten-pinguin.jpg" srcset="{{ROOT}}assets/bilder/klein/puppenspiel-furzipups-weihnachten-pinguin.jpg 1000w, {{ROOT}}assets/bilder/puppenspiel-furzipups-weihnachten-pinguin.jpg 2000w" sizes="100vw" alt="Pinguin-Figur mit Kamera in einer weihnachtlichen Szene, dahinter Furzipups" loading="lazy">
     <figcaption><span>Leidenschaftliches Puppenspiel</span></figcaption>
+  </figure>
+  <figure class="slide">
+    <img src="{{ROOT}}assets/bilder/buehnenbild-pettersson-findus.jpg" srcset="{{ROOT}}assets/bilder/klein/buehnenbild-pettersson-findus.jpg 1000w, {{ROOT}}assets/bilder/buehnenbild-pettersson-findus.jpg 2000w" sizes="100vw" alt="Handgemaltes Bühnenbild mit rotem Holzhaus, davor zwei Theaterfiguren" loading="lazy">
+    <figcaption><span>Handgemalte, detailverliebte Bühnenbilder</span></figcaption>
   </figure>
   <div class="slider-dots" role="tablist" aria-label="Bild wählen">
     <button role="tab" aria-selected="true" aria-label="Bild 1"></button>
