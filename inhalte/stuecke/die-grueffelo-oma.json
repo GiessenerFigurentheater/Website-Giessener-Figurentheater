@@ -1,0 +1,57 @@
+{
+  "titel": "Die Grüffelo-Oma",
+  "sichtbar": true,
+  "reihenfolge": 4,
+  "vorlage": "nach dem Bilderbuch von Julia Donaldson und Axel Scheffler",
+  "tags": [
+    "Neu"
+  ],
+  "kurz": "Die Grüffelo-Oma kommt zu Besuch – und sie hat riesigen Hunger! Da käme die kleine Maus für ein leckeres Süppchen gerade recht. Oje, wie kommt sie da nur wieder raus?",
+  "alter": "ab 2 Jahren",
+  "dauer": "ca. 50 Minuten",
+  "zuschauer": "bis 300 Zuschauer",
+  "spielform": "Stabfiguren",
+  "inhalt": [
+    "Der Grüffelo und das Grüffelokind freuen sich, denn die Grüffelo-Oma kommt zu Besuch! Die beiden bereiten alles vor und geben sich beim Essen besonders viel Mühe – schließlich hat die Grüffelo-Oma immer riesigen Hunger. Da kommt die kleine Maus wie gerufen: Sie wäre perfekt für ein leckeres Süppchen! Oje, wie kommt die kleine Maus da nur wieder raus?"
+  ],
+  "highlights": [
+    "Endlich eine neue Geschichte aus dem Grüffelo-Wald!",
+    "Mittendrin statt nur dabei: Die Figuren sprechen die Kinder immer wieder direkt an und beziehen sie aktiv ins Spiel ein"
+  ],
+  "paedagogik": [
+    "Köpfchen statt Muskeln: Mit Mut und Klugheit kann auch der Kleinste Großes schaffen",
+    "Ängste überwinden: Spielerisch erleben, dass man sich nicht von allem einschüchtern lassen muss",
+    "Sprachförderung durch Reime: Die gereimten Verse aus dem Buch schulen Sprachgefühl, Wortschatz und Lautbewusstsein"
+  ],
+  "varianten": [],
+  "formate": [
+    "im Theaterzelt"
+  ],
+  "bilder": [
+    {
+      "src": "/assets/bilder/grueffelo-und-maus.jpg",
+      "alt": "Die Grüffelo-Figur sitzt mit der kleinen Maus auf der Puppenbühne vor einem gemalten Wald",
+      "text": "Der Grüffelo und die kleine Maus",
+      "fokus": "oben"
+    }
+  ],
+  "mitwirkende": [
+    {
+      "rolle": "Spiel",
+      "name": "Ricardo & Patrizia Sperlich"
+    },
+    {
+      "rolle": "Text",
+      "name": "Ricardo Sperlich"
+    },
+    {
+      "rolle": "Figuren",
+      "name": "Norman Schneider"
+    },
+    {
+      "rolle": "Bühnenbild",
+      "name": "Swen Richert"
+    }
+  ],
+  "premiere": ""
+}

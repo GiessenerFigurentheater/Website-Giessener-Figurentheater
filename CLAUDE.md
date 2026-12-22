@@ -78,6 +78,8 @@ Nächster Schritt (laut Nutzer): Inhalte & Kurzbeschreibungen der einzelnen Stü
   Alle 8 Stücke haben Inhalt, Highlights, Pädagogik (12.11.2026). Offen: Presse-Downloads; Mitwirkende bei Familie Wutz.
   Familie Wutz: Handlung noch offen; Texte bewusst ohne „Peppa“, „Mama/Papa Wutz“ (Markenrecht). Lulu Lavazunge: Premiere 2027.
   „Spielbar als“: Kasperletheater nur „kleine Bühne“, alle anderen „kleine Bühne, große Bühne, im Theaterzelt“.
+- **Die Grüffelo-Oma (neu, ab 14.01.2027 Frankfurt):** Titelbild vorläufig vom „Grüffelo“ – durch Pressefotos ersetzen; Eckdaten
+  & Mitwirkende vom „Grüffelo“ übernommen; Premiere-Angabe fehlt noch. Rechte laut Ricardo geklärt (22.12.2026).
 - **Über uns:** Theaterzelt-Details, „Unsere Haltung“ („Was uns ausmacht“ wurde am 07.11.2026 entfernt).
   Zeitleiste 2026 („In diesem Jahr …“) nach dem Jahreswechsel anpassen; Rabe-Socke-Untertitel prüfen.
 - **Spielorte:** Straße & PLZ der Zelt-Standorte Braunschweig und Gießen fehlen.

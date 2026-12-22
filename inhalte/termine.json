@@ -219,5 +219,45 @@
     ],
     "status": "geplant",
     "bild": ""
+  },
+  {
+    "stueck": "inhalte/stuecke/die-grueffelo-oma.json",
+    "titel": "Die Grüffelo-Oma",
+    "beschreibung": "Das Puppenspiel nach dem Bilderbuch von Julia Donaldson und Axel Scheffler: Die Grüffelo-Oma kommt zu Besuch – live im Theaterzelt an der Bockenheimer Warte in Frankfurt am Main.",
+    "ort": {
+      "name": "Theaterzelt an der Bockenheimer Warte",
+      "strasse": "Carlo-Schmid-Platz 1",
+      "plz": "60325",
+      "stadt": "Frankfurt am Main"
+    },
+    "von": "2027-01-14",
+    "bis": "2027-01-31",
+    "zeiten": {
+      "Mo": "",
+      "Di": "",
+      "Mi": "",
+      "Do": "16:00",
+      "Fr": "16:00",
+      "Sa": "11:00, 14:00",
+      "So": "11:00, 14:00"
+    },
+    "ausfall": [],
+    "zusatz": [],
+    "preise": [
+      {
+        "name": "Erwachsene",
+        "preis": "14,00"
+      },
+      {
+        "name": "Kinder",
+        "preis": "12,00"
+      },
+      {
+        "name": "Menschen mit Beeinträchtigung",
+        "preis": "10,00"
+      }
+    ],
+    "status": "geplant",
+    "bild": ""
   }
 ]
