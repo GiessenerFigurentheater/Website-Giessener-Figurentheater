@@ -37,7 +37,7 @@ Texte in `[eckigen Klammern]` (JSON) bzw. `<mark class="todo">` (HTML) erscheine
 
 ## Stand (07.11.2026)
 Fertig: Startseite (blauer Foto-Samtvorhang mit Logo, öffnet sich beim Scrollen – Shutterstock-Bild 2731195765, gekauft,
-Original in ~/Downloads; danach blättert das Weiterscrollen die Bilder wie Buchseiten um, Scrollwege `HALTEN`/`BLAETTERN` in site.js + Bühnenhöhe in style.css; Icons Pinsel/Maske/Herz, Bewertungen, 3 Stücke), Termine & Tickets (Kopfbild = nächste
+Original in ~/Downloads; danach blättert das Weiterscrollen die Bilder wie Buchseiten um, auch das letzte – darunter liegt der Rest der Startseite (`.unter-buch`, sticky); Scrollwege `HALTEN`/`BLAETTERN` in site.js + Bühnenhöhe in style.css; Icons Pinsel/Maske/Herz, Bewertungen, 3 Stücke), Termine & Tickets (Kopfbild = nächste
 Vorstellung, FAQ, Instagram-Rabatt), Gastspielseiten, Repertoire mit 8 Stücken (Kacheln wackeln), Galerie mit Foto-Wand &
 Vollbild, Über uns (Steckbriefe, Dank, Geschichte mit Zeitleiste, „Unsere Haltung“), KULTURzelt (2 Zelte mit Wisch-Bildershow,
 Equipment, Mietablauf, Mietanfrage), Veranstalterseite (Ablauf in blauen Kästchen, Technik & Platz für mobile Bühne/große

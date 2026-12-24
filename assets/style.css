@@ -564,16 +564,23 @@ form.request fieldset.auswahl .check{font-weight:600;color:var(--ink)}
    Nur mit JavaScript und ohne „Bewegung reduzieren“; sonst bleibt die Bildershow wie gewohnt sichtbar. */
 .vorhang{display:none}
 @media (prefers-reduced-motion:no-preference){
-  /* Scrollweg: 80svh Vorhang öffnen + 25svh je Bild + 60svh je Umblättern (gleiche Werte wie in site.js) */
-  .js .vorhang-buehne{height:calc(120svh + var(--bilder,3)*85svh - var(--kopf,72px));--auf:0}
+  /* Scrollweg: 80svh Vorhang öffnen + je Bild 25svh stehen und 60svh umblättern (gleiche Werte wie in site.js) */
+  .js .vorhang-buehne{height:calc(80svh + var(--bilder,3)*85svh + 100lvh - var(--kopf,72px));--auf:0;position:relative;z-index:1;pointer-events:none}
+  .js .vorhang-buehne .slider{pointer-events:auto}
+  /* Der Bereich darunter ist so weit hochgezogen, dass er beim letzten Umblättern (60svh) schon still unter dem Bild liegt.
+     Um dieselben 60svh ist der Rahmen unten länger, damit er so lange stehen bleiben kann. */
+  .js .unter-buch{position:sticky;top:var(--kopf,72px);margin-top:calc(var(--kopf,72px) - 100lvh - 60svh)}
+  .js .buch-rahmen::after{content:"";display:block;height:60svh}
   .js .vorhang-buehne .slider-pause{display:none}
   .js .vorhang-buehne .slider-credit{right:24px}
-  .js .vorhang-buehne .slider{position:sticky;top:var(--kopf,72px);height:calc(100svh - var(--kopf,72px));min-height:0}
+  .js .vorhang-buehne .slider{position:sticky;top:var(--kopf,72px);height:calc(100dvh - var(--kopf,72px));min-height:0}
   .js .vorhang{display:block;position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
 }
 /* Bilder als Buchseiten, die beim Scrollen umgeblättert werden (Rechnung in site.js, buchseiten) */
 .buch{isolation:isolate}
-.buch .slide{opacity:1;transition:none}
+.slider.buch{background:none}
+.buch .slide{opacity:1;transition:none;background:var(--blue-dark)}
+.buch .slider-dots,.buch .slider-credit{opacity:calc(1 - var(--ende,0)*5)}
 .buch .slide img{transform:none;transition:none}
 .buch .slide figcaption span{opacity:1;transform:none;transition:none}
 .klappe,.blattschatten{position:absolute;top:0;left:0;pointer-events:none;transform-origin:0 0}

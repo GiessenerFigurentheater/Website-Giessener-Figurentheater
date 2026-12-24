@@ -87,7 +87,7 @@ const buchseiten = (slider, slides) => {
     return el;
   };
   slides.forEach((s, n) => { s.style.zIndex = -n; });
-  const seiten = slides.slice(0, -1).map((s, n) => {
+  const seiten = slides.map((s, n) => {
     const klappe = neu("klappe", 1), papier = document.createElement("div"), glanz = document.createElement("i");
     const bild = s.querySelector("img").cloneNode();
     bild.alt = "";
@@ -95,6 +95,8 @@ const buchseiten = (slider, slides) => {
     klappe.append(papier);
     return { s, klappe, papier, glanz, schatten: neu("blattschatten", -n - 1) };
   });
+
+  seiten[seiten.length - 1].schatten.style.opacity = 0.45; // unter dem letzten Bild liegt der helle Seitenbereich
 
   // Rechteck an der Knicklinie abschneiden; seite = 1: umgeschlagener Teil, -1: liegender Teil
   const schneide = (breite, hoehe, mx, my, nx, ny, seite) => {
@@ -168,7 +170,11 @@ if (slider) {
     const lege = buchseiten(slider, slides);
     blaettere = pos => {
       lege(pos);
-      if (Math.round(pos) !== aktuell) zeige(Math.round(pos));
+      const bild = Math.min(Math.round(pos), slides.length - 1);
+      if (bild !== aktuell) zeige(bild);
+      // Mit dem letzten Bild verschwinden auch Punkte & Fotonachweis; danach gibt die Bühne den Bereich darunter frei
+      slider.style.setProperty("--ende", Math.max(pos - slides.length + 1, 0).toFixed(3));
+      slider.style.visibility = pos >= slides.length - 0.001 ? "hidden" : "";
     };
   } else {
     pauseBtn.addEventListener("click", () => setzePause(!pausiert));
@@ -282,7 +288,8 @@ document.querySelectorAll(".karussell").forEach(k => {
 
 // Startseite: Samtvorhang öffnet sich beim Scrollen. --auf läuft von 0 (zu) bis 1 (offen);
 // die Bildershow bleibt dabei stehen (sticky). Danach blättert das Weiterscrollen durch die Bilder,
-// erst nach dem letzten Bild läuft die Seite weiter. Strecken in Bildschirmhöhen (Höhe der Bühne: style.css).
+// auch das letzte – darunter liegt schon der nächste Bereich (.unter-buch), erst dann läuft die Seite weiter.
+// Strecken in Bildschirmhöhen (Höhe der Bühne: style.css).
 const buehne = document.querySelector(".vorhang-buehne");
 if (buehne && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const kopf = document.querySelector("header.top");
@@ -291,9 +298,11 @@ if (buehne && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const VORHANG = 0.8, HALTEN = 0.25, BLAETTERN = 0.6;
   buehne.style.setProperty("--bilder", anzahl);
   // Scrollweg in Pixeln: gescrollt = seit Beginn der Bühne, vorhang = bis ganz offen, halten/blaettern = je Bild
+  const messlatte = document.createElement("div");
+  messlatte.style.cssText = "position:absolute;width:0;height:100svh;visibility:hidden";
+  buehne.append(messlatte);
   const masse = () => {
-    const weg = buehne.offsetHeight - buehne.querySelector(".slider").offsetHeight;
-    const hoehe = weg / (VORHANG + HALTEN * anzahl + BLAETTERN * (anzahl - 1));
+    const hoehe = messlatte.offsetHeight;
     return { gescrollt: (kopf ? kopf.offsetHeight : 0) - buehne.getBoundingClientRect().top, vorhang: hoehe * VORHANG, halten: hoehe * HALTEN, blaettern: hoehe * BLAETTERN };
   };
   scrolleZuBild = n => {
@@ -317,7 +326,7 @@ if (buehne && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const roh = Math.min(Math.max(m.gescrollt / m.vorhang, 0), 1);
     if (blaettere) {
       ziel = 0;
-      for (let n = 0; n < anzahl - 1; n++) {
+      for (let n = 0; n < anzahl; n++) {
         ziel += Math.min(Math.max((m.gescrollt - m.vorhang - m.halten - n * (m.halten + m.blaettern)) / m.blaettern, 0), 1);
       }
       if (pos === null) pos = ziel;
